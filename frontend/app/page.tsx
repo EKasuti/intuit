@@ -1,5 +1,6 @@
 import { Suspense } from "react";
 import { getHello } from "@/api/hello";
+import { AskBox } from "@/components/AskBox";
 
 async function HelloMessage() {
   const hello = await getHello().catch(() => null);
@@ -12,10 +13,11 @@ async function HelloMessage() {
 
 export default function Home() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center">
+    <div className="flex flex-col flex-1 items-center justify-center gap-6">
       <Suspense fallback={<p>Loading...</p>}>
         <HelloMessage />
       </Suspense>
+      <AskBox />
     </div>
   );
 }

@@ -1,7 +1,12 @@
 import os
 
+from dotenv import load_dotenv
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
+
+from routers import ai
+
+load_dotenv()
 
 # Comma-separated list of frontend origins allowed to call this API.
 ALLOWED_ORIGINS = [
@@ -19,6 +24,8 @@ app.add_middleware(
     allow_methods=["*"],
     allow_headers=["*"],
 )
+
+app.include_router(ai.router)
 
 
 @app.get("/")
