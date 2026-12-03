@@ -1,8 +1,5 @@
 import { API_URL } from "@/config";
-
-export type HelloResponse = {
-  message: string;
-};
+import type { HelloResponse } from "@/types/hello";
 
 export async function getHello(): Promise<HelloResponse> {
   const res = await fetch(`${API_URL}/`);
